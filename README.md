@@ -38,8 +38,8 @@ A comprehensive Norwegian vocabulary learning website with intelligent spaced re
 
 ## 🚀 Quick Start
 
-### Option 1: Use the Live Demo
-Visit the live demo at: `[Your GitHub Pages URL]`
+### Option 1: Use on GitHub Pages (No Setup Required!)
+This app is designed to work perfectly on GitHub Pages with zero configuration.
 
 ### Option 2: Run Locally
 1. Clone this repository:
@@ -62,11 +62,15 @@ Visit the live demo at: `[Your GitHub Pages URL]`
 
 3. Navigate to `http://localhost:8000` in your browser
 
-### Option 3: Deploy on GitHub Pages
-1. Fork this repository
-2. Go to Settings → Pages
-3. Select "Deploy from a branch" and choose `main`
-4. Your site will be available at `https://yourusername.github.io/norwegian-vocab-learner`
+### Option 3: Deploy on GitHub Pages (Recommended)
+1. Fork this repository to your GitHub account
+2. Go to your forked repository's Settings → Pages
+3. Under "Source", select "Deploy from a branch" 
+4. Choose `main` branch and `/ (root)` folder
+5. Click "Save"
+6. Your site will be available at `https://yourusername.github.io/norwegian-vocab-learner` (may take a few minutes)
+
+**✅ GitHub Pages Ready**: This app works perfectly on GitHub Pages with no additional setup needed!
 
 ## 📖 How to Use
 
@@ -119,14 +123,15 @@ Each word includes a memory association to help you remember:
 ```
 norwegian-vocab-learner/
 ├── index.html              # Main application page
+├── enhanced-script.js      # Enhanced learning system with TTS
 ├── style.css              # All styling and themes
-├── script.js              # Main application logic
 ├── sw.js                  # Service worker for PWA
 ├── manifest.json          # PWA manifest
 ├── data/
-│   └── vocabulary.json    # Vocabulary database
-├── assets/               # Icons and images
-└── README.md            # This documentation
+│   ├── vocabulary.json         # Basic vocabulary (100 words)
+│   └── enhanced-vocabulary.json # Enhanced system (50+ detailed words)
+├── assets/                 # PWA icons, screenshots, audio placeholders
+└── dev-tools/             # Development utilities (not needed for GitHub Pages)
 ```
 
 ### Data Structure

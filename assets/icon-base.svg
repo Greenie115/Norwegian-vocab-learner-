@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- Norwegian flag colors background -->
+  <rect width="512" height="512" fill="#003087"/>
+  
+  <!-- Norwegian flag pattern adapted for icon -->
+  <rect x="0" y="0" width="512" height="205" fill="#e30613"/>
+  <rect x="0" y="307" width="512" height="205" fill="#e30613"/>
+  <rect x="0" y="205" width="164" height="102" fill="#ffffff"/>
+  <rect x="246" y="205" width="266" height="102" fill="#ffffff"/>
+  <rect x="164" y="0" width="82" height="512" fill="#ffffff"/>
+  
+  <!-- Book/vocab icon overlay -->
+  <g transform="translate(200,200)">
+    <rect x="0" y="0" width="112" height="112" rx="8" fill="#ffffff" stroke="#003087" stroke-width="3"/>
+    <line x1="20" y1="30" x2="92" y2="30" stroke="#003087" stroke-width="2"/>
+    <line x1="20" y1="45" x2="92" y2="45" stroke="#003087" stroke-width="2"/>
+    <line x1="20" y1="60" x2="92" y2="60" stroke="#003087" stroke-width="2"/>
+    <line x1="20" y1="75" x2="75" y2="75" stroke="#003087" stroke-width="2"/>
+    
+    <!-- Norwegian letters -->
+    <text x="56" y="100" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#e30613">NO</text>
+  </g>
+</svg>

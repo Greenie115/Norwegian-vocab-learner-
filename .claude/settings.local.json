@@ -4,7 +4,11 @@
       "Bash(mkdir:*)",
       "Bash(python:*)",
       "Bash(netstat:*)",
-      "Bash(tasklist)"
+      "Bash(tasklist)",
+      "Read(//mnt/c/Users/dgreen/Documents/**)",
+      "Bash(chmod:*)",
+      "Bash(cd:*)",
+      "Bash(./generate-icons.sh:*)"
     ],
     "deny": [],
     "ask": []

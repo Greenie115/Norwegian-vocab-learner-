@@ -42,6 +42,9 @@ class ComprehensiveLanguageLearner {
             shadowing: null
         };
 
+        // Initialize Text-to-Speech
+        this.initializeTextToSpeech();
+
         this.init();
     }
 
@@ -378,6 +381,14 @@ class ComprehensiveLanguageLearner {
         // Update mastery indicator
         this.updateMasteryIndicator(progress.masteryLevel);
 
+        // Add text-to-speech buttons
+        setTimeout(() => {
+            const norwegianElement = document.getElementById('word-norwegian');
+            if (norwegianElement && this.synth) {
+                this.addSpeakButtonToElement(norwegianElement, 'speak-word-btn');
+            }
+        }, 100);
+
         // Update progress bar
         this.updateVocabularyProgress();
     }
@@ -672,6 +683,86 @@ class ComprehensiveLanguageLearner {
                 setTimeout(() => this.updateCharts(), 100);
                 break;
         }
+    }
+
+    // ========== TEXT-TO-SPEECH SYSTEM ==========
+    initializeTextToSpeech() {
+        if (!('speechSynthesis' in window)) {
+            console.warn('Text-to-speech not supported in this browser');
+            return;
+        }
+
+        this.synth = window.speechSynthesis;
+        this.norwegianVoice = null;
+        
+        const loadVoices = () => {
+            const voices = this.synth.getVoices();
+            
+            // Look for Norwegian voices
+            this.norwegianVoice = voices.find(voice => 
+                voice.lang.startsWith('nb') || 
+                voice.lang.startsWith('nn') || 
+                voice.lang.startsWith('no')
+            );
+
+            // Fallback to English UK voice for similar pronunciation
+            if (!this.norwegianVoice) {
+                this.norwegianVoice = voices.find(voice => 
+                    voice.lang.startsWith('en') && voice.name.includes('UK')
+                ) || voices.find(voice => voice.lang.startsWith('en'));
+            }
+        };
+
+        if (this.synth.getVoices().length) {
+            loadVoices();
+        } else {
+            this.synth.addEventListener('voiceschanged', loadVoices);
+        }
+    }
+
+    speakText(text, options = {}) {
+        if (!text || !this.synth) return;
+
+        this.synth.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        
+        if (this.norwegianVoice) {
+            utterance.voice = this.norwegianVoice;
+        }
+        
+        utterance.rate = options.rate || 0.8;
+        utterance.pitch = options.pitch || 1.0;
+        utterance.volume = options.volume || 1.0;
+
+        if (options.onEnd) utterance.onend = options.onEnd;
+        if (options.onError) utterance.onerror = options.onError;
+
+        this.synth.speak(utterance);
+    }
+
+    addSpeakButtonToElement(textElement, buttonClass = 'speak-btn') {
+        if (!textElement || textElement.querySelector('.' + buttonClass)) return;
+
+        const speakBtn = document.createElement('button');
+        speakBtn.className = `${buttonClass} icon-btn`;
+        speakBtn.innerHTML = '🔊';
+        speakBtn.title = 'Pronounce';
+        speakBtn.style.cssText = 'margin-left: 8px; padding: 4px 8px; border: none; background: #f0f0f0; border-radius: 4px; cursor: pointer;';
+        
+        speakBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const text = textElement.textContent.trim();
+            if (text) {
+                speakBtn.innerHTML = '⏸️';
+                this.speakText(text, {
+                    rate: 0.7,
+                    onEnd: () => speakBtn.innerHTML = '🔊',
+                    onError: () => speakBtn.innerHTML = '🔊'
+                });
+            }
+        });
+        
+        textElement.appendChild(speakBtn);
     }
 
     // ========== UTILITY METHODS ==========
