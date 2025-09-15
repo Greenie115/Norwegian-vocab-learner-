@@ -1,0 +1,922 @@
+{
+  "words": [
+    {
+      "id": 1,
+      "english": "I",
+      "norwegian": "jeg",
+      "association": "YEG (like the airport code) - I fly from YEG",
+      "category": "pronouns",
+      "difficulty": 1,
+      "frequency": 1
+    },
+    {
+      "id": 2,
+      "english": "you",
+      "norwegian": "du",
+      "association": "DO - You do things",
+      "category": "pronouns",
+      "difficulty": 1,
+      "frequency": 1
+    },
+    {
+      "id": 3,
+      "english": "he",
+      "norwegian": "han",
+      "association": "HAN Solo - He is a character",
+      "category": "pronouns",
+      "difficulty": 1,
+      "frequency": 1
+    },
+    {
+      "id": 4,
+      "english": "she",
+      "norwegian": "hun",
+      "association": "HUN-ey - She is sweet like honey",
+      "category": "pronouns",
+      "difficulty": 1,
+      "frequency": 1
+    },
+    {
+      "id": 5,
+      "english": "it",
+      "norwegian": "den/det",
+      "association": "DEN/DET - The thing, it depends on gender",
+      "category": "pronouns",
+      "difficulty": 2,
+      "frequency": 1
+    },
+    {
+      "id": 6,
+      "english": "we",
+      "norwegian": "vi",
+      "association": "WE - sounds like 'vee' in English",
+      "category": "pronouns",
+      "difficulty": 1,
+      "frequency": 1
+    },
+    {
+      "id": 7,
+      "english": "you (plural)",
+      "norwegian": "dere",
+      "association": "DARE - You dare to be different (plural)",
+      "category": "pronouns",
+      "difficulty": 2,
+      "frequency": 1
+    },
+    {
+      "id": 8,
+      "english": "they",
+      "norwegian": "de",
+      "association": "DEy - They are over there",
+      "category": "pronouns",
+      "difficulty": 1,
+      "frequency": 1
+    },
+    {
+      "id": 9,
+      "english": "to be",
+      "norwegian": "å være",
+      "association": "VARRE - To be or not to be, like 'where' but with V",
+      "category": "verbs",
+      "difficulty": 3,
+      "frequency": 1
+    },
+    {
+      "id": 10,
+      "english": "to have",
+      "norwegian": "å ha",
+      "association": "HA-ha - I have a laugh",
+      "category": "verbs",
+      "difficulty": 2,
+      "frequency": 1
+    },
+    {
+      "id": 11,
+      "english": "to do/make",
+      "norwegian": "å gjøre",
+      "association": "YU-rah - You do/make things with your hands",
+      "category": "verbs",
+      "difficulty": 3,
+      "frequency": 1
+    },
+    {
+      "id": 12,
+      "english": "to say",
+      "norwegian": "å si",
+      "association": "SEE - I say what I see",
+      "category": "verbs",
+      "difficulty": 2,
+      "frequency": 1
+    },
+    {
+      "id": 13,
+      "english": "to go",
+      "norwegian": "å gå",
+      "association": "GOW - To go sounds like 'go' with 'aw'",
+      "category": "verbs",
+      "difficulty": 2,
+      "frequency": 1
+    },
+    {
+      "id": 14,
+      "english": "to come",
+      "norwegian": "å komme",
+      "association": "COME-eh - To come here",
+      "category": "verbs",
+      "difficulty": 2,
+      "frequency": 1
+    },
+    {
+      "id": 15,
+      "english": "to see",
+      "norwegian": "å se",
+      "association": "SEH - I see with my eyes",
+      "category": "verbs",
+      "difficulty": 1,
+      "frequency": 1
+    },
+    {
+      "id": 16,
+      "english": "to know",
+      "norwegian": "å vite",
+      "association": "VEET-eh - I know vital information",
+      "category": "verbs",
+      "difficulty": 2,
+      "frequency": 1
+    },
+    {
+      "id": 17,
+      "english": "to get",
+      "norwegian": "å få",
+      "association": "FAW - I get what I fought for",
+      "category": "verbs",
+      "difficulty": 2,
+      "frequency": 1
+    },
+    {
+      "id": 18,
+      "english": "to take",
+      "norwegian": "å ta",
+      "association": "TAH - Take it like 'ta-da!'",
+      "category": "verbs",
+      "difficulty": 1,
+      "frequency": 1
+    },
+    {
+      "id": 19,
+      "english": "to give",
+      "norwegian": "å gi",
+      "association": "GEE - Give me a break, gee!",
+      "category": "verbs",
+      "difficulty": 1,
+      "frequency": 1
+    },
+    {
+      "id": 20,
+      "english": "to think",
+      "norwegian": "å tenke",
+      "association": "TANK-eh - Think like a tank, heavy thoughts",
+      "category": "verbs",
+      "difficulty": 2,
+      "frequency": 1
+    },
+    {
+      "id": 21,
+      "english": "house",
+      "norwegian": "hus",
+      "association": "HOOS - House sounds like 'whose house?'",
+      "category": "nouns",
+      "difficulty": 1,
+      "frequency": 1
+    },
+    {
+      "id": 22,
+      "english": "home",
+      "norwegian": "hjem",
+      "association": "YEM - Home is where the heart is, like 'yum'",
+      "category": "nouns",
+      "difficulty": 2,
+      "frequency": 1
+    },
+    {
+      "id": 23,
+      "english": "car",
+      "norwegian": "bil",
+      "association": "BILL - My car costs a lot of bills",
+      "category": "nouns",
+      "difficulty": 1,
+      "frequency": 1
+    },
+    {
+      "id": 24,
+      "english": "food",
+      "norwegian": "mat",
+      "association": "MAT - Food on a mat",
+      "category": "food",
+      "difficulty": 1,
+      "frequency": 1
+    },
+    {
+      "id": 25,
+      "english": "water",
+      "norwegian": "vann",
+      "association": "VAN - Water delivery van",
+      "category": "food",
+      "difficulty": 1,
+      "frequency": 1
+    },
+    {
+      "id": 26,
+      "english": "bread",
+      "norwegian": "brød",
+      "association": "BRUR - Bread that's broiled",
+      "category": "food",
+      "difficulty": 2,
+      "frequency": 2
+    },
+    {
+      "id": 27,
+      "english": "milk",
+      "norwegian": "melk",
+      "association": "MELK - Milk sounds similar",
+      "category": "food",
+      "difficulty": 1,
+      "frequency": 2
+    },
+    {
+      "id": 28,
+      "english": "coffee",
+      "norwegian": "kaffe",
+      "association": "KAFF-eh - Coffee in a cafe",
+      "category": "food",
+      "difficulty": 1,
+      "frequency": 2
+    },
+    {
+      "id": 29,
+      "english": "tea",
+      "norwegian": "te",
+      "association": "TEH - Tea time",
+      "category": "food",
+      "difficulty": 1,
+      "frequency": 2
+    },
+    {
+      "id": 30,
+      "english": "beer",
+      "norwegian": "øl",
+      "association": "URL - Beer website URL",
+      "category": "food",
+      "difficulty": 2,
+      "frequency": 3
+    },
+    {
+      "id": 31,
+      "english": "fish",
+      "norwegian": "fisk",
+      "association": "FISK - Fish with a risk",
+      "category": "food",
+      "difficulty": 1,
+      "frequency": 2
+    },
+    {
+      "id": 32,
+      "english": "meat",
+      "norwegian": "kjøtt",
+      "association": "SHUT - Meat shop is shut",
+      "category": "food",
+      "difficulty": 3,
+      "frequency": 2
+    },
+    {
+      "id": 33,
+      "english": "chicken",
+      "norwegian": "kylling",
+      "association": "CHILL-ing - Chicken is chilling",
+      "category": "food",
+      "difficulty": 2,
+      "frequency": 3
+    },
+    {
+      "id": 34,
+      "english": "egg",
+      "norwegian": "egg",
+      "association": "EGG - Same as English!",
+      "category": "food",
+      "difficulty": 1,
+      "frequency": 2
+    },
+    {
+      "id": 35,
+      "english": "cheese",
+      "norwegian": "ost",
+      "association": "OST - Cheese on toast",
+      "category": "food",
+      "difficulty": 2,
+      "frequency": 2
+    },
+    {
+      "id": 36,
+      "english": "apple",
+      "norwegian": "eple",
+      "association": "EP-leh - Apple episode",
+      "category": "food",
+      "difficulty": 2,
+      "frequency": 2
+    },
+    {
+      "id": 37,
+      "english": "banana",
+      "norwegian": "banan",
+      "association": "BANAN - Almost like English banana",
+      "category": "food",
+      "difficulty": 1,
+      "frequency": 3
+    },
+    {
+      "id": 38,
+      "english": "orange",
+      "norwegian": "appelsin",
+      "association": "APPLE-sin - Orange apple's sin",
+      "category": "food",
+      "difficulty": 3,
+      "frequency": 3
+    },
+    {
+      "id": 39,
+      "english": "potato",
+      "norwegian": "potet",
+      "association": "PO-tet - Potato poet",
+      "category": "food",
+      "difficulty": 2,
+      "frequency": 2
+    },
+    {
+      "id": 40,
+      "english": "carrot",
+      "norwegian": "gulrot",
+      "association": "GOOL-rot - Yellow root (carrot)",
+      "category": "food",
+      "difficulty": 3,
+      "frequency": 3
+    },
+    {
+      "id": 41,
+      "english": "mother",
+      "norwegian": "mor",
+      "association": "MORE - Mother gives more love",
+      "category": "family",
+      "difficulty": 1,
+      "frequency": 1
+    },
+    {
+      "id": 42,
+      "english": "father",
+      "norwegian": "far",
+      "association": "FAR - Father travels far",
+      "category": "family",
+      "difficulty": 1,
+      "frequency": 1
+    },
+    {
+      "id": 43,
+      "english": "son",
+      "norwegian": "sønn",
+      "association": "SURN - Son in the sun",
+      "category": "family",
+      "difficulty": 2,
+      "frequency": 2
+    },
+    {
+      "id": 44,
+      "english": "daughter",
+      "norwegian": "datter",
+      "association": "DAT-ter - Daughter with data",
+      "category": "family",
+      "difficulty": 2,
+      "frequency": 2
+    },
+    {
+      "id": 45,
+      "english": "brother",
+      "norwegian": "bror",
+      "association": "BROOR - Brother is a bore sometimes",
+      "category": "family",
+      "difficulty": 2,
+      "frequency": 2
+    },
+    {
+      "id": 46,
+      "english": "sister",
+      "norwegian": "søster",
+      "association": "SUR-ster - Sister is sometimes sour",
+      "category": "family",
+      "difficulty": 2,
+      "frequency": 2
+    },
+    {
+      "id": 47,
+      "english": "grandmother",
+      "norwegian": "bestemor",
+      "association": "BEST-eh-more - Grandmother is the best, more love",
+      "category": "family",
+      "difficulty": 3,
+      "frequency": 3
+    },
+    {
+      "id": 48,
+      "english": "grandfather",
+      "norwegian": "bestefar",
+      "association": "BEST-eh-far - Grandfather is the best, far away",
+      "category": "family",
+      "difficulty": 3,
+      "frequency": 3
+    },
+    {
+      "id": 49,
+      "english": "child",
+      "norwegian": "barn",
+      "association": "BARN - Child plays in the barn",
+      "category": "family",
+      "difficulty": 2,
+      "frequency": 2
+    },
+    {
+      "id": 50,
+      "english": "baby",
+      "norwegian": "baby",
+      "association": "BABY - Same as English!",
+      "category": "family",
+      "difficulty": 1,
+      "frequency": 2
+    },
+    {
+      "id": 51,
+      "english": "red",
+      "norwegian": "rød",
+      "association": "RUR - Red fur",
+      "category": "colors",
+      "difficulty": 2,
+      "frequency": 2
+    },
+    {
+      "id": 52,
+      "english": "blue",
+      "norwegian": "blå",
+      "association": "BLAW - Blue law",
+      "category": "colors",
+      "difficulty": 2,
+      "frequency": 2
+    },
+    {
+      "id": 53,
+      "english": "green",
+      "norwegian": "grønn",
+      "association": "GRURN - Green fern",
+      "category": "colors",
+      "difficulty": 2,
+      "frequency": 2
+    },
+    {
+      "id": 54,
+      "english": "yellow",
+      "norwegian": "gul",
+      "association": "GOOL - Yellow gold",
+      "category": "colors",
+      "difficulty": 2,
+      "frequency": 2
+    },
+    {
+      "id": 55,
+      "english": "black",
+      "norwegian": "svart",
+      "association": "SVART - Black art",
+      "category": "colors",
+      "difficulty": 2,
+      "frequency": 2
+    },
+    {
+      "id": 56,
+      "english": "white",
+      "norwegian": "hvit",
+      "association": "VEET - White sheet",
+      "category": "colors",
+      "difficulty": 2,
+      "frequency": 2
+    },
+    {
+      "id": 57,
+      "english": "brown",
+      "norwegian": "brun",
+      "association": "BROON - Brown like a prune",
+      "category": "colors",
+      "difficulty": 2,
+      "frequency": 2
+    },
+    {
+      "id": 58,
+      "english": "pink",
+      "norwegian": "rosa",
+      "association": "ROSA - Pink like a rose",
+      "category": "colors",
+      "difficulty": 2,
+      "frequency": 3
+    },
+    {
+      "id": 59,
+      "english": "purple",
+      "norwegian": "lilla",
+      "association": "LILL-ah - Purple lilac",
+      "category": "colors",
+      "difficulty": 3,
+      "frequency": 3
+    },
+    {
+      "id": 60,
+      "english": "orange (color)",
+      "norwegian": "oransje",
+      "association": "ORAN-sheh - Orange color",
+      "category": "colors",
+      "difficulty": 2,
+      "frequency": 3
+    },
+    {
+      "id": 61,
+      "english": "one",
+      "norwegian": "en/ett",
+      "association": "EN/ET - One entrance",
+      "category": "numbers",
+      "difficulty": 2,
+      "frequency": 1
+    },
+    {
+      "id": 62,
+      "english": "two",
+      "norwegian": "to",
+      "association": "TOO - Two is too many sometimes",
+      "category": "numbers",
+      "difficulty": 1,
+      "frequency": 1
+    },
+    {
+      "id": 63,
+      "english": "three",
+      "norwegian": "tre",
+      "association": "TREH - Three trees",
+      "category": "numbers",
+      "difficulty": 1,
+      "frequency": 1
+    },
+    {
+      "id": 64,
+      "english": "four",
+      "norwegian": "fire",
+      "association": "FIRE - Four fires",
+      "category": "numbers",
+      "difficulty": 1,
+      "frequency": 1
+    },
+    {
+      "id": 65,
+      "english": "five",
+      "norwegian": "fem",
+      "association": "FEM - Five feminine fingers",
+      "category": "numbers",
+      "difficulty": 1,
+      "frequency": 1
+    },
+    {
+      "id": 66,
+      "english": "six",
+      "norwegian": "seks",
+      "association": "SEX - Six seconds",
+      "category": "numbers",
+      "difficulty": 1,
+      "frequency": 1
+    },
+    {
+      "id": 67,
+      "english": "seven",
+      "norwegian": "syv",
+      "association": "SEEV - Seven sieves",
+      "category": "numbers",
+      "difficulty": 2,
+      "frequency": 2
+    },
+    {
+      "id": 68,
+      "english": "eight",
+      "norwegian": "åtte",
+      "association": "AWT-teh - Eight ate",
+      "category": "numbers",
+      "difficulty": 2,
+      "frequency": 2
+    },
+    {
+      "id": 69,
+      "english": "nine",
+      "norwegian": "ni",
+      "association": "NEE - Nine knees",
+      "category": "numbers",
+      "difficulty": 1,
+      "frequency": 2
+    },
+    {
+      "id": 70,
+      "english": "ten",
+      "norwegian": "ti",
+      "association": "TEE - Ten tees (golf)",
+      "category": "numbers",
+      "difficulty": 1,
+      "frequency": 2
+    },
+    {
+      "id": 71,
+      "english": "hello",
+      "norwegian": "hei",
+      "association": "HAY - Hello, hey there!",
+      "category": "common",
+      "difficulty": 1,
+      "frequency": 1
+    },
+    {
+      "id": 72,
+      "english": "goodbye",
+      "norwegian": "ha det",
+      "association": "HA-deh - Have it good (goodbye)",
+      "category": "common",
+      "difficulty": 2,
+      "frequency": 1
+    },
+    {
+      "id": 73,
+      "english": "thank you",
+      "norwegian": "takk",
+      "association": "TAHK - Thank you very much",
+      "category": "common",
+      "difficulty": 1,
+      "frequency": 1
+    },
+    {
+      "id": 74,
+      "english": "please",
+      "norwegian": "takk",
+      "association": "TAHK - Please and thank you",
+      "category": "common",
+      "difficulty": 1,
+      "frequency": 1
+    },
+    {
+      "id": 75,
+      "english": "yes",
+      "norwegian": "ja",
+      "association": "YAH - Yes, yeah!",
+      "category": "common",
+      "difficulty": 1,
+      "frequency": 1
+    },
+    {
+      "id": 76,
+      "english": "no",
+      "norwegian": "nei",
+      "association": "NAY - No, nay!",
+      "category": "common",
+      "difficulty": 1,
+      "frequency": 1
+    },
+    {
+      "id": 77,
+      "english": "excuse me",
+      "norwegian": "unnskyld",
+      "association": "OON-shil - Excuse me, I'm skilled",
+      "category": "common",
+      "difficulty": 3,
+      "frequency": 2
+    },
+    {
+      "id": 78,
+      "english": "sorry",
+      "norwegian": "beklager",
+      "association": "BEH-klag-er - Sorry, I'm a complainer",
+      "category": "common",
+      "difficulty": 3,
+      "frequency": 2
+    },
+    {
+      "id": 79,
+      "english": "good",
+      "norwegian": "bra",
+      "association": "BRAH - Good job, bro!",
+      "category": "adjectives",
+      "difficulty": 1,
+      "frequency": 1
+    },
+    {
+      "id": 80,
+      "english": "bad",
+      "norwegian": "dårlig",
+      "association": "DOOR-lee - Bad door is poorly made",
+      "category": "adjectives",
+      "difficulty": 3,
+      "frequency": 2
+    },
+    {
+      "id": 81,
+      "english": "big",
+      "norwegian": "stor",
+      "association": "STORE - Big store",
+      "category": "adjectives",
+      "difficulty": 1,
+      "frequency": 1
+    },
+    {
+      "id": 82,
+      "english": "small",
+      "norwegian": "liten",
+      "association": "LEET-en - Small like a kitten",
+      "category": "adjectives",
+      "difficulty": 2,
+      "frequency": 2
+    },
+    {
+      "id": 83,
+      "english": "new",
+      "norwegian": "ny",
+      "association": "NEW - Sounds like 'new' in English",
+      "category": "adjectives",
+      "difficulty": 1,
+      "frequency": 1
+    },
+    {
+      "id": 84,
+      "english": "old",
+      "norwegian": "gammel",
+      "association": "GAM-mel - Old gambler",
+      "category": "adjectives",
+      "difficulty": 2,
+      "frequency": 2
+    },
+    {
+      "id": 85,
+      "english": "young",
+      "norwegian": "ung",
+      "association": "OONG - Young and hung",
+      "category": "adjectives",
+      "difficulty": 1,
+      "frequency": 2
+    },
+    {
+      "id": 86,
+      "english": "hot",
+      "norwegian": "varm",
+      "association": "VARM - Hot and warm",
+      "category": "adjectives",
+      "difficulty": 1,
+      "frequency": 2
+    },
+    {
+      "id": 87,
+      "english": "cold",
+      "norwegian": "kald",
+      "association": "KALD - Cold and called out",
+      "category": "adjectives",
+      "difficulty": 1,
+      "frequency": 2
+    },
+    {
+      "id": 88,
+      "english": "happy",
+      "norwegian": "glad",
+      "association": "GLAD - Happy and glad",
+      "category": "adjectives",
+      "difficulty": 1,
+      "frequency": 2
+    },
+    {
+      "id": 89,
+      "english": "sad",
+      "norwegian": "trist",
+      "association": "TRIST - Sad and twisted",
+      "category": "adjectives",
+      "difficulty": 2,
+      "frequency": 2
+    },
+    {
+      "id": 90,
+      "english": "beautiful",
+      "norwegian": "vakker",
+      "association": "VAK-ker - Beautiful like a wacky car",
+      "category": "adjectives",
+      "difficulty": 2,
+      "frequency": 2
+    },
+    {
+      "id": 91,
+      "english": "ugly",
+      "norwegian": "stygg",
+      "association": "STOOG - Ugly stooge",
+      "category": "adjectives",
+      "difficulty": 2,
+      "frequency": 3
+    },
+    {
+      "id": 92,
+      "english": "fast",
+      "norwegian": "rask",
+      "association": "RASK - Fast like a rascal",
+      "category": "adjectives",
+      "difficulty": 2,
+      "frequency": 2
+    },
+    {
+      "id": 93,
+      "english": "slow",
+      "norwegian": "sakte",
+      "association": "SAK-teh - Slow sack race",
+      "category": "adjectives",
+      "difficulty": 2,
+      "frequency": 2
+    },
+    {
+      "id": 94,
+      "english": "strong",
+      "norwegian": "sterk",
+      "association": "STARK - Strong and stark",
+      "category": "adjectives",
+      "difficulty": 2,
+      "frequency": 2
+    },
+    {
+      "id": 95,
+      "english": "weak",
+      "norwegian": "svak",
+      "association": "SVAK - Weak and lacking",
+      "category": "adjectives",
+      "difficulty": 2,
+      "frequency": 3
+    },
+    {
+      "id": 96,
+      "english": "today",
+      "norwegian": "i dag",
+      "association": "EE-dag - In today's day",
+      "category": "time",
+      "difficulty": 2,
+      "frequency": 1
+    },
+    {
+      "id": 97,
+      "english": "yesterday",
+      "norwegian": "i går",
+      "association": "EE-gawr - In gone (yesterday)",
+      "category": "time",
+      "difficulty": 2,
+      "frequency": 2
+    },
+    {
+      "id": 98,
+      "english": "tomorrow",
+      "norwegian": "i morgen",
+      "association": "EE-mor-gen - In morning (tomorrow)",
+      "category": "time",
+      "difficulty": 2,
+      "frequency": 2
+    },
+    {
+      "id": 99,
+      "english": "now",
+      "norwegian": "nå",
+      "association": "NAW - Now right now!",
+      "category": "time",
+      "difficulty": 1,
+      "frequency": 1
+    },
+    {
+      "id": 100,
+      "english": "later",
+      "norwegian": "senere",
+      "association": "SEN-er-eh - Later is senior time",
+      "category": "time",
+      "difficulty": 2,
+      "frequency": 2
+    }
+  ],
+  "categories": [
+    "pronouns",
+    "verbs",
+    "nouns",
+    "adjectives",
+    "common",
+    "food",
+    "family",
+    "colors",
+    "numbers",
+    "time"
+  ],
+  "metadata": {
+    "totalWords": 100,
+    "lastUpdated": "2025-01-13",
+    "version": "1.0",
+    "description": "Essential Norwegian vocabulary with memory associations for effective learning"
+  }
+}

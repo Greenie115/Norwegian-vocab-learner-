@@ -1,0 +1,231 @@
+{
+  "metadata": {
+    "version": "2.0",
+    "lastUpdated": "2025-01-13",
+    "totalWords": 10000,
+    "targetWords": 10800,
+    "description": "Comprehensive Norwegian vocabulary with mnemonic associations for 12-month fluency program"
+  },
+  "learningConfig": {
+    "dailyWordTarget": 30,
+    "yearlyWordTarget": 10800,
+    "monthlyWordTarget": 900,
+    "newWordsDaily": 20,
+    "reviewWordsDaily": 7,
+    "challengeWordsDaily": 3,
+    "routineTimeMinutes": 45,
+    "listeningTimeMinutes": 20,
+    "vocabularyTimeMinutes": 15,
+    "shadowingTimeMinutes": 5,
+    "languageIslandTimeMinutes": 5
+  },
+  "associationTypes": [
+    {
+      "type": "phonetic",
+      "description": "Sound-alike associations",
+      "example": "arbeid (work) = ARE-BIDE - work requires you to abide by rules"
+    },
+    {
+      "type": "visual",
+      "description": "Mental imagery connections",
+      "example": "arbeid (work) = Picture working in an arcade"
+    },
+    {
+      "type": "story",
+      "description": "Narrative-based memory aids",
+      "example": "arbeid (work) = In Norway, work is about finding balance between life and duty"
+    },
+    {
+      "type": "personal",
+      "description": "User-created personal connections",
+      "example": "[User creates their own meaningful association]"
+    }
+  ],
+  "masteryLevels": [
+    {
+      "level": 1,
+      "name": "recognition",
+      "description": "Can recognize word when seen/heard",
+      "color": "#ff3838"
+    },
+    {
+      "level": 2,
+      "name": "recall",
+      "description": "Can recall meaning when prompted",
+      "color": "#feca57"
+    },
+    {
+      "level": 3,
+      "name": "production",
+      "description": "Can use word in sentences",
+      "color": "#48dbfb"
+    },
+    {
+      "level": 4,
+      "name": "fluent",
+      "description": "Natural, effortless usage",
+      "color": "#0be881"
+    }
+  ],
+  "categories": [
+    "core-essential",
+    "daily-life",
+    "business-professional",
+    "academic-formal",
+    "social-casual",
+    "emotions-feelings",
+    "nature-environment",
+    "technology-modern",
+    "culture-tradition",
+    "health-body"
+  ],
+  "words": [
+    {
+      "id": 1,
+      "english": "work",
+      "norwegian": "arbeid",
+      "pronunciation": "/ˈɑr.bɛɪ/",
+      "category": "business-professional",
+      "difficulty": 2,
+      "frequency": 156,
+      "associations": {
+        "phonetic": "ARE-BIDE - work requires you to abide by rules and schedules",
+        "visual": "Picture yourself working in an arcade - bright, busy, focused activity",
+        "story": "In Norwegian culture, arbeid (work) represents the balance between productivity and life satisfaction",
+        "personal": "[Create your own meaningful connection to 'work']"
+      },
+      "contexts": ["professional", "daily", "conversation"],
+      "exampleSentences": [
+        {
+          "norwegian": "Jeg liker arbeidet mitt.",
+          "english": "I like my work.",
+          "audioUrl": "/audio/sentences/arbeid_1.mp3"
+        },
+        {
+          "norwegian": "Arbeid gjør meg lykkelig.",
+          "english": "Work makes me happy.",
+          "audioUrl": "/audio/sentences/arbeid_2.mp3"
+        },
+        {
+          "norwegian": "Hun har mye arbeid i dag.",
+          "english": "She has a lot of work today.",
+          "audioUrl": "/audio/sentences/arbeid_3.mp3"
+        }
+      ],
+      "relatedWords": ["jobb", "karriere", "ansatt", "arbeidsplasser"],
+      "audioUrl": "/audio/words/arbeid.mp3",
+      "imageUrl": "/images/words/arbeid.jpg",
+      "tags": ["essential", "common", "professional"]
+    },
+    {
+      "id": 2,
+      "english": "house",
+      "norwegian": "hus",
+      "pronunciation": "/huːs/",
+      "category": "daily-life",
+      "difficulty": 1,
+      "frequency": 289,
+      "associations": {
+        "phonetic": "HOOS - sounds like 'whose house?' - whose hus?",
+        "visual": "Picture a cozy wooden Norwegian house with red roof",
+        "story": "Every Norwegian hus tells the story of family warmth against cold winters",
+        "personal": "[Connect to your own home or dream house]"
+      },
+      "contexts": ["home", "family", "daily"],
+      "exampleSentences": [
+        {
+          "norwegian": "Dette er mitt hus.",
+          "english": "This is my house.",
+          "audioUrl": "/audio/sentences/hus_1.mp3"
+        },
+        {
+          "norwegian": "Huset er stort og fint.",
+          "english": "The house is big and nice.",
+          "audioUrl": "/audio/sentences/hus_2.mp3"
+        }
+      ],
+      "relatedWords": ["hjem", "bolig", "leilighet", "hytte"],
+      "audioUrl": "/audio/words/hus.mp3",
+      "imageUrl": "/images/words/hus.jpg",
+      "tags": ["essential", "basic", "home"]
+    }
+  ],
+  "listeningContent": [
+    {
+      "id": 1,
+      "title": "Norwegian Daily News Podcast",
+      "type": "podcast",
+      "difficulty": "intermediate",
+      "duration": 15,
+      "topic": "news",
+      "url": "https://example.com/norwegian-news",
+      "description": "Daily Norwegian news in clear, moderate pace",
+      "keywords": ["current events", "politics", "society"],
+      "recommendedLevel": "300+ words"
+    },
+    {
+      "id": 2,
+      "title": "Business Norwegian Conversations",
+      "type": "youtube",
+      "difficulty": "advanced",
+      "duration": 25,
+      "topic": "business",
+      "url": "https://youtube.com/watch?v=example",
+      "description": "Real business conversations and presentations",
+      "keywords": ["professional", "workplace", "meetings"],
+      "recommendedLevel": "1000+ words"
+    }
+  ],
+  "shadowingSentences": [
+    {
+      "id": 1,
+      "norwegian": "Jeg snakker norsk hver dag.",
+      "english": "I speak Norwegian every day.",
+      "difficulty": "beginner",
+      "topic": "daily-routine",
+      "audioUrl": "/audio/shadowing/sentence_1.mp3",
+      "focusArea": "pronunciation",
+      "repetitionTarget": 10
+    },
+    {
+      "id": 2,
+      "norwegian": "Kommunikasjon er nøkkelen til suksess i forretninger.",
+      "english": "Communication is the key to success in business.",
+      "difficulty": "advanced",
+      "topic": "business",
+      "audioUrl": "/audio/shadowing/sentence_2.mp3",
+      "focusArea": "rhythm",
+      "repetitionTarget": 15
+    }
+  ],
+  "languageIslands": [
+    {
+      "topic": "introducing-yourself",
+      "title": "Personal Introduction",
+      "description": "Core sentences for introducing yourself in Norwegian",
+      "targetSentences": 20,
+      "difficulty": "beginner",
+      "prompts": [
+        "What is your name and where are you from?",
+        "What do you do for work?",
+        "What are your hobbies and interests?",
+        "Describe your family",
+        "What are your goals for learning Norwegian?"
+      ]
+    },
+    {
+      "topic": "work-conversations",
+      "title": "Professional Discussions",
+      "description": "Essential workplace conversation scripts",
+      "targetSentences": 25,
+      "difficulty": "intermediate",
+      "prompts": [
+        "Describe your current job responsibilities",
+        "Talk about a typical workday",
+        "Discuss career goals and ambitions",
+        "Explain a work project you're proud of",
+        "Describe your ideal work environment"
+      ]
+    }
+  ]
+}

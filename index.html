@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn Norwegian vocabulary with intelligent spaced repetition">
+    <meta name="keywords" content="Norwegian, vocabulary, language learning, spaced repetition">
+    <title>Norwegian Vocabulary Learner</title>
+
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#e30613">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Norwegian Vocab">
+
+    <!-- Manifest -->
+    <link rel="manifest" href="manifest.json">
+
+    <!-- Icons -->
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+    <link rel="apple-touch-icon" href="assets/icon-192x192.png">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Chart.js for statistics -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div id="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="logo">🇳🇴 Norwegian Vocab</h1>
+                <div class="header-controls">
+                    <button id="theme-toggle" class="icon-btn" title="Toggle theme">
+                        <span id="theme-icon">🌙</span>
+                    </button>
+                    <div class="streak-display">
+                        <span id="streak-number">0</span>
+                        <span>🔥</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="nav-tabs">
+            <button class="nav-tab active" data-tab="dashboard">Daily Routine</button>
+            <button class="nav-tab" data-tab="vocabulary">Vocabulary</button>
+            <button class="nav-tab" data-tab="listening">Listening Hub</button>
+            <button class="nav-tab" data-tab="shadowing">Shadowing</button>
+            <button class="nav-tab" data-tab="islands">Language Islands</button>
+            <button class="nav-tab" data-tab="progress">Progress</button>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Daily Routine Dashboard -->
+            <div id="dashboard-tab" class="tab-content active">
+                <div class="daily-routine-header">
+                    <h2>Today's Learning Plan</h2>
+                    <div class="routine-timer">
+                        <span class="timer-display">45:00</span>
+                        <div class="timer-label">Target Time</div>
+                    </div>
+                </div>
+
+                <div class="routine-checklist">
+                    <div class="routine-step" data-step="vocabulary">
+                        <div class="step-checkbox">
+                            <input type="checkbox" id="step-vocabulary">
+                            <label for="step-vocabulary"></label>
+                        </div>
+                        <div class="step-content">
+                            <h3>Step 1: Vocabulary Mastery</h3>
+                            <p>Learn 30 new words with mnemonic associations</p>
+                            <div class="step-stats">
+                                <span class="stat">0/30 words</span>
+                                <span class="time-target">15 minutes</span>
+                            </div>
+                        </div>
+                        <button class="step-start-btn" data-tab="vocabulary">Start</button>
+                    </div>
+
+                    <div class="routine-step" data-step="listening">
+                        <div class="step-checkbox">
+                            <input type="checkbox" id="step-listening">
+                            <label for="step-listening"></label>
+                        </div>
+                        <div class="step-content">
+                            <h3>Step 2: Native Content Listening</h3>
+                            <p>Immerse in authentic Norwegian audio content</p>
+                            <div class="step-stats">
+                                <span class="stat">0/20 minutes</span>
+                                <span class="time-target">20 minutes</span>
+                            </div>
+                        </div>
+                        <button class="step-start-btn" data-tab="listening">Start</button>
+                    </div>
+
+                    <div class="routine-step" data-step="shadowing">
+                        <div class="step-checkbox">
+                            <input type="checkbox" id="step-shadowing">
+                            <label for="step-shadowing"></label>
+                        </div>
+                        <div class="step-content">
+                            <h3>Step 3: Sentence Shadowing</h3>
+                            <p>Practice pronunciation and rhythm with native speakers</p>
+                            <div class="step-stats">
+                                <span class="stat">0/5 sentences</span>
+                                <span class="time-target">5 minutes</span>
+                            </div>
+                        </div>
+                        <button class="step-start-btn" data-tab="shadowing">Start</button>
+                    </div>
+
+                    <div class="routine-step" data-step="islands">
+                        <div class="step-checkbox">
+                            <input type="checkbox" id="step-islands">
+                            <label for="step-islands"></label>
+                        </div>
+                        <div class="step-content">
+                            <h3>Step 4: Language Islands</h3>
+                            <p>Create personal conversation scripts for real-world use</p>
+                            <div class="step-stats">
+                                <span class="stat">0/1 script</span>
+                                <span class="time-target">5 minutes</span>
+                            </div>
+                        </div>
+                        <button class="step-start-btn" data-tab="islands">Start</button>
+                    </div>
+                </div>
+
+                <div class="daily-progress">
+                    <h3>Today's Progress</h3>
+                    <div class="progress-circle">
+                        <svg width="120" height="120">
+                            <circle cx="60" cy="60" r="54" fill="none" stroke="#e9ecef" stroke-width="8"/>
+                            <circle cx="60" cy="60" r="54" fill="none" stroke="#e30613" stroke-width="8"
+                                    stroke-dasharray="339.292" stroke-dashoffset="339.292"
+                                    id="progress-circle" class="progress-animation"/>
+                        </svg>
+                        <div class="progress-text">
+                            <span class="progress-percentage">0%</span>
+                            <span class="progress-label">Complete</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="fluency-tracker">
+                    <h3>12-Month Fluency Journey</h3>
+                    <div class="fluency-metrics">
+                        <div class="metric-card">
+                            <div class="metric-number" id="words-learned">247</div>
+                            <div class="metric-label">Words Mastered</div>
+                            <div class="metric-target">/ 10,800 target</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-number" id="listening-hours">12.5</div>
+                            <div class="metric-label">Listening Hours</div>
+                            <div class="metric-target">/ 365 target</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-number" id="conversation-readiness">23</div>
+                            <div class="metric-label">Readiness %</div>
+                            <div class="metric-target">/ 100% fluent</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-number" id="estimated-fluency">Aug 2025</div>
+                            <div class="metric-label">Est. Fluency</div>
+                            <div class="metric-target">12 months</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Enhanced Vocabulary Tab -->
+            <div id="vocabulary-tab" class="tab-content">
+                <div class="vocabulary-header">
+                    <h2>Vocabulary Mastery System</h2>
+                    <div class="word-counter">
+                        <span class="current-words">247</span> / <span class="target-words">10,800</span> words
+                    </div>
+                </div>
+
+                <div class="vocabulary-dashboard">
+                    <div class="daily-word-target">
+                        <h3>Today's Target: 30 Words</h3>
+                        <div class="word-breakdown">
+                            <div class="word-type">
+                                <span class="count">20</span>
+                                <span class="label">New Words</span>
+                            </div>
+                            <div class="word-type">
+                                <span class="count">7</span>
+                                <span class="label">Review</span>
+                            </div>
+                            <div class="word-type">
+                                <span class="count">3</span>
+                                <span class="label">Challenge</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="study-area">
+                    <div id="enhanced-word-card" class="enhanced-word-card" style="display: none;">
+                        <div class="card-progress">
+                            <span class="word-counter">Word <span id="current-word-num">1</span> of <span id="total-word-count">30</span></span>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="vocabulary-progress"></div>
+                            </div>
+                        </div>
+
+                        <div class="card-inner">
+                            <div class="card-front">
+                                <div class="word-category" id="word-category"></div>
+                                <div class="word-english" id="word-english"></div>
+                                <div class="word-hint">Click to reveal Norwegian + Associations</div>
+                                <div class="mastery-indicator" id="mastery-level"></div>
+                            </div>
+
+                            <div class="card-back">
+                                <div class="word-norwegian" id="word-norwegian"></div>
+                                <div class="word-pronunciation" id="word-pronunciation"></div>
+
+                                <div class="mnemonic-associations">
+                                    <div class="association-type" data-type="phonetic">
+                                        <h4>🔊 Sound Association</h4>
+                                        <p id="phonetic-association"></p>
+                                    </div>
+                                    <div class="association-type" data-type="visual">
+                                        <h4>👁️ Visual Association</h4>
+                                        <p id="visual-association"></p>
+                                    </div>
+                                    <div class="association-type" data-type="story">
+                                        <h4>📖 Story Association</h4>
+                                        <p id="story-association"></p>
+                                    </div>
+                                    <div class="association-type" data-type="personal">
+                                        <h4>❤️ Personal Connection</h4>
+                                        <textarea id="personal-association" placeholder="Create your own meaningful association..."></textarea>
+                                    </div>
+                                </div>
+
+                                <div class="example-sentences">
+                                    <h4>Example Sentences</h4>
+                                    <div id="sentence-list"></div>
+                                </div>
+
+                                <div class="mastery-rating">
+                                    <h4>How well do you know this word?</h4>
+                                    <div class="mastery-buttons">
+                                        <button class="mastery-btn" data-level="1">
+                                            <span class="level-name">Recognition</span>
+                                            <span class="level-desc">I recognize it</span>
+                                        </button>
+                                        <button class="mastery-btn" data-level="2">
+                                            <span class="level-name">Recall</span>
+                                            <span class="level-desc">I remember the meaning</span>
+                                        </button>
+                                        <button class="mastery-btn" data-level="3">
+                                            <span class="level-name">Production</span>
+                                            <span class="level-desc">I can use it in sentences</span>
+                                        </button>
+                                        <button class="mastery-btn" data-level="4">
+                                            <span class="level-name">Fluent</span>
+                                            <span class="level-desc">I use it naturally</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="vocabulary-start" class="vocabulary-start">
+                        <h2>Ready to master 30 words?</h2>
+                        <p>Today's selection includes 20 new words, 7 review words, and 3 challenge words.</p>
+                        <div class="start-options">
+                            <button id="start-vocabulary" class="primary-btn">Start Vocabulary Session</button>
+                            <button id="review-only" class="secondary-btn">Review Only</button>
+                        </div>
+                    </div>
+
+                    <div id="vocabulary-complete" class="vocabulary-complete" style="display: none;">
+                        <h2>🎉 Vocabulary Session Complete!</h2>
+                        <div class="session-results">
+                            <div class="result-stat">
+                                <span class="stat-number" id="words-studied">30</span>
+                                <span class="stat-label">Words Studied</span>
+                            </div>
+                            <div class="result-stat">
+                                <span class="stat-number" id="new-mastered">12</span>
+                                <span class="stat-label">New Masteries</span>
+                            </div>
+                            <div class="result-stat">
+                                <span class="stat-number" id="session-time">14m</span>
+                                <span class="stat-label">Time Spent</span>
+                            </div>
+                        </div>
+                        <button id="continue-to-listening" class="primary-btn">Continue to Listening →</button>
+                    </div>
+                </div>
+
+                <div class="vocabulary-controls">
+                    <div class="search-container">
+                        <input type="text" id="search-input" placeholder="Search words..." class="search-input">
+                        <button id="search-btn" class="icon-btn">🔍</button>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-number" id="daily-review">0</div>
+                        <div class="summary-label">Review</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-number" id="daily-completed">0</div>
+                        <div class="summary-label">Completed</div>
+                    </div>
+                </div>
+
+                <div class="study-area">
+                    <div id="word-card" class="word-card" style="display: none;">
+                        <div class="card-inner">
+                            <div class="card-front">
+                                <div class="card-category" id="card-category"></div>
+                                <div class="card-word" id="card-english"></div>
+                                <div class="card-hint">Click to reveal Norwegian</div>
+                            </div>
+                            <div class="card-back">
+                                <div class="card-category" id="card-category-back"></div>
+                                <div class="card-word" id="card-norwegian"></div>
+                                <div class="card-association" id="card-association"></div>
+                                <div class="rating-buttons">
+                                    <button class="rating-btn" data-rating="1">1⭐</button>
+                                    <button class="rating-btn" data-rating="2">2⭐</button>
+                                    <button class="rating-btn" data-rating="3">3⭐</button>
+                                    <button class="rating-btn" data-rating="4">4⭐</button>
+                                    <button class="rating-btn" data-rating="5">5⭐</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="study-complete" class="study-complete" style="display: none;">
+                        <div class="complete-content">
+                            <h2>🎉 Great job!</h2>
+                            <p>You've completed all your words for today!</p>
+                            <div class="complete-stats">
+                                <div class="stat-item">
+                                    <span class="stat-number" id="session-words">0</span>
+                                    <span class="stat-label">Words Studied</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-number" id="session-time">0m</span>
+                                    <span class="stat-label">Time Spent</span>
+                                </div>
+                            </div>
+                            <button id="continue-studying" class="primary-btn">Continue Studying</button>
+                        </div>
+                    </div>
+
+                    <div id="study-start" class="study-start">
+                        <h2>Ready to learn?</h2>
+                        <p>You have <span id="words-remaining">0</span> words to study today.</p>
+                        <button id="start-studying" class="primary-btn">Start Studying</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- All Vocabulary Tab -->
+            <div id="vocabulary-tab" class="tab-content">
+                <div class="vocabulary-controls">
+                    <div class="search-container">
+                        <input type="text" id="search-input" placeholder="Search words..." class="search-input">
+                        <button id="search-btn" class="icon-btn">🔍</button>
+                    </div>
+                    <div class="filter-container">
+                        <select id="category-filter" class="filter-select">
+                            <option value="">All Categories</option>
+                        </select>
+                        <select id="rating-filter" class="filter-select">
+                            <option value="">All Ratings</option>
+                            <option value="1">1 Star</option>
+                            <option value="2">2 Stars</option>
+                            <option value="3">3 Stars</option>
+                            <option value="4">4 Stars</option>
+                            <option value="5">5 Stars</option>
+                            <option value="0">Not Rated</option>
+                        </select>
+                    </div>
+                    <button id="add-word-btn" class="primary-btn">Add Word</button>
+                </div>
+
+                <div id="vocabulary-list" class="vocabulary-list">
+                    <!-- Vocabulary items will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Listening Hub Tab -->
+            <div id="listening-tab" class="tab-content">
+                <div class="listening-header">
+                    <h2>Native Content Listening Hub</h2>
+                    <div class="listening-timer">
+                        <span class="timer-display" id="listening-timer">20:00</span>
+                        <div class="timer-controls">
+                            <button id="timer-start" class="timer-btn">▶️</button>
+                            <button id="timer-pause" class="timer-btn">⏸️</button>
+                            <button id="timer-reset" class="timer-btn">🔄</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="listening-dashboard">
+                    <div class="listening-goal">
+                        <h3>Today's Goal: 20 Minutes</h3>
+                        <div class="time-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="listening-progress" style="width: 0%"></div>
+                            </div>
+                            <span class="time-spent">0 min / 20 min</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-categories">
+                    <div class="category-tabs">
+                        <button class="category-tab active" data-category="all">All Content</button>
+                        <button class="category-tab" data-category="news">News</button>
+                        <button class="category-tab" data-category="podcasts">Podcasts</button>
+                        <button class="category-tab" data-category="business">Business</button>
+                        <button class="category-tab" data-category="culture">Culture</button>
+                        <button class="category-tab" data-category="beginner">Beginner</button>
+                    </div>
+                </div>
+
+                <div class="listening-content">
+                    <div class="content-item" data-difficulty="intermediate" data-category="news">
+                        <div class="content-thumbnail">
+                            <div class="play-button">▶️</div>
+                            <div class="duration">15:30</div>
+                        </div>
+                        <div class="content-info">
+                            <h4>Norwegian Daily News</h4>
+                            <p>Current events explained in clear Norwegian</p>
+                            <div class="content-meta">
+                                <span class="difficulty intermediate">Intermediate</span>
+                                <span class="topic">News</span>
+                                <span class="rating">⭐ 4.8</span>
+                            </div>
+                        </div>
+                        <div class="content-actions">
+                            <button class="play-btn">Play</button>
+                            <button class="save-btn">💾</button>
+                        </div>
+                    </div>
+
+                    <div class="content-item" data-difficulty="advanced" data-category="business">
+                        <div class="content-thumbnail">
+                            <div class="play-button">▶️</div>
+                            <div class="duration">25:45</div>
+                        </div>
+                        <div class="content-info">
+                            <h4>Business Conversations</h4>
+                            <p>Real workplace discussions and presentations</p>
+                            <div class="content-meta">
+                                <span class="difficulty advanced">Advanced</span>
+                                <span class="topic">Business</span>
+                                <span class="rating">⭐ 4.6</span>
+                            </div>
+                        </div>
+                        <div class="content-actions">
+                            <button class="play-btn">Play</button>
+                            <button class="save-btn">💾</button>
+                        </div>
+                    </div>
+
+                    <div class="content-item" data-difficulty="beginner" data-category="culture">
+                        <div class="content-thumbnail">
+                            <div class="play-button">▶️</div>
+                            <div class="duration">12:20</div>
+                        </div>
+                        <div class="content-info">
+                            <h4>Norwegian Traditions</h4>
+                            <p>Learn about Norwegian culture and customs</p>
+                            <div class="content-meta">
+                                <span class="difficulty beginner">Beginner</span>
+                                <span class="topic">Culture</span>
+                                <span class="rating">⭐ 4.9</span>
+                            </div>
+                        </div>
+                        <div class="content-actions">
+                            <button class="play-btn">Play</button>
+                            <button class="save-btn">💾</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="audio-player" id="audio-player" style="display: none;">
+                    <div class="player-info">
+                        <h4 id="current-title">Norwegian Daily News</h4>
+                        <div class="player-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="audio-progress"></div>
+                            </div>
+                            <div class="time-display">
+                                <span id="current-time">0:00</span> / <span id="total-time">15:30</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="player-controls">
+                        <button id="prev-btn">⏮️</button>
+                        <button id="play-pause-btn">⏸️</button>
+                        <button id="next-btn">⏭️</button>
+                        <button id="speed-btn">1x</button>
+                        <button id="close-player">✕</button>
+                    </div>
+                </div>
+
+                <div class="listening-stats">
+                    <h3>Your Listening Progress</h3>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-number">87.5</div>
+                            <div class="stat-label">Hours This Year</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">23</div>
+                            <div class="stat-label">Day Streak</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">78%</div>
+                            <div class="stat-label">Comprehension</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">156</div>
+                            <div class="stat-label">New Words Learned</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Shadowing Tab -->
+            <div id="shadowing-tab" class="tab-content">
+                <div class="shadowing-header">
+                    <h2>Sentence Shadowing Practice</h2>
+                    <div class="shadowing-goal">
+                        <span>Target: 5 sentences in 5 minutes</span>
+                    </div>
+                </div>
+
+                <div class="shadowing-progress">
+                    <div class="sentence-counter">
+                        <span>Sentence <span id="current-sentence">1</span> of <span id="total-sentences">5</span></span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="shadowing-progress" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <div class="shadowing-card" id="shadowing-card">
+                    <div class="sentence-display">
+                        <div class="sentence-norwegian" id="shadow-norwegian">
+                            Jeg snakker norsk hver dag.
+                        </div>
+                        <div class="sentence-english" id="shadow-english">
+                            I speak Norwegian every day.
+                        </div>
+                        <div class="sentence-focus" id="shadow-focus">
+                            Focus: Pronunciation
+                        </div>
+                    </div>
+
+                    <div class="shadowing-controls">
+                        <button id="play-sentence" class="play-btn">▶️ Play Native</button>
+                        <button id="record-shadow" class="record-btn">🎙️ Record Yourself</button>
+                        <button id="compare-audio" class="compare-btn" disabled>👥 Compare</button>
+                    </div>
+
+                    <div class="repetition-tracker">
+                        <span>Repetitions: <span id="repetition-count">0</span> / <span id="target-reps">10</span></span>
+                        <div class="repetition-dots" id="repetition-dots"></div>
+                    </div>
+
+                    <div class="shadowing-feedback">
+                        <div class="feedback-section">
+                            <h4>Pronunciation Tips</h4>
+                            <ul id="pronunciation-tips">
+                                <li>Focus on the rolling 'r' in "norsk"</li>
+                                <li>Keep vowels crisp and distinct</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="sentence-actions">
+                        <button id="sentence-complete" class="primary-btn">Complete Sentence</button>
+                        <button id="skip-sentence" class="secondary-btn">Skip</button>
+                    </div>
+                </div>
+
+                <div class="shadowing-complete" id="shadowing-complete" style="display: none;">
+                    <h2>🎯 Shadowing Complete!</h2>
+                    <div class="session-summary">
+                        <div class="summary-stat">
+                            <span class="stat-number">5</span>
+                            <span class="stat-label">Sentences Practiced</span>
+                        </div>
+                        <div class="summary-stat">
+                            <span class="stat-number">47</span>
+                            <span class="stat-label">Total Repetitions</span>
+                        </div>
+                        <div class="summary-stat">
+                            <span class="stat-number">4.7m</span>
+                            <span class="stat-label">Practice Time</span>
+                        </div>
+                    </div>
+                    <button id="continue-to-islands" class="primary-btn">Continue to Language Islands →</button>
+                </div>
+            </div>
+
+            <!-- Language Islands Tab -->
+            <div id="islands-tab" class="tab-content">
+                <div class="islands-header">
+                    <h2>Language Islands - Personal Scripts</h2>
+                    <div class="islands-subtitle">
+                        Build conversation confidence with personalized scripts
+                    </div>
+                </div>
+
+                <div class="topic-selector">
+                    <h3>Choose Your Topic</h3>
+                    <div class="topic-grid">
+                        <div class="topic-card active" data-topic="introduction">
+                            <div class="topic-icon">👋</div>
+                            <div class="topic-title">Personal Introduction</div>
+                            <div class="topic-desc">Tell people about yourself</div>
+                        </div>
+                        <div class="topic-card" data-topic="work">
+                            <div class="topic-icon">💼</div>
+                            <div class="topic-title">Work & Career</div>
+                            <div class="topic-desc">Discuss your professional life</div>
+                        </div>
+                        <div class="topic-card" data-topic="hobbies">
+                            <div class="topic-icon">🎨</div>
+                            <div class="topic-title">Hobbies & Interests</div>
+                            <div class="topic-desc">Share what you love doing</div>
+                        </div>
+                        <div class="topic-card" data-topic="goals">
+                            <div class="topic-icon">🎯</div>
+                            <div class="topic-title">Dreams & Goals</div>
+                            <div class="topic-desc">Talk about your aspirations</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="script-builder" id="script-builder">
+                    <div class="script-header">
+                        <h3>Personal Introduction Script</h3>
+                        <div class="script-progress">
+                            <span>0 / 20+ sentences</span>
+                        </div>
+                    </div>
+
+                    <div class="script-prompts">
+                        <div class="prompt active" data-prompt="name">
+                            <h4>What's your name and where are you from?</h4>
+                            <div class="sentence-builder">
+                                <textarea class="english-input" placeholder="Write your answer in English first..."></textarea>
+                                <div class="translation-section">
+                                    <button class="translate-btn">Translate to Norwegian</button>
+                                    <textarea class="norwegian-output" placeholder="Norwegian translation will appear here..."></textarea>
+                                </div>
+                                <div class="sentence-actions">
+                                    <button class="save-sentence">✓ Save</button>
+                                    <button class="audio-practice">🔊 Practice</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="script-library">
+                        <h4>Your Personal Scripts</h4>
+                        <div class="saved-scripts">
+                            <div class="script-sentence">
+                                <span class="norwegian-text">Mitt navn er [Your Name] og jeg kommer fra [Your Country].</span>
+                                <span class="english-text">My name is [Your Name] and I come from [Your Country].</span>
+                                <button class="practice-btn">🔊</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button id="complete-islands" class="primary-btn">Complete Language Islands</button>
+                </div>
+            </div>
+
+            <!-- Progress Tab -->
+            <div id="progress-tab" class="tab-content">
+                <div class="progress-overview">
+                    <div class="progress-card">
+                        <h3>Learning Statistics</h3>
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <span class="stat-number" id="total-words">0</span>
+                                <span class="stat-label">Total Words</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number" id="learned-words">0</span>
+                                <span class="stat-label">Learned</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number" id="mastered-words">0</span>
+                                <span class="stat-label">Mastered</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number" id="current-streak">0</span>
+                                <span class="stat-label">Day Streak</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="progress-card">
+                        <h3>Mastery Distribution</h3>
+                        <div class="chart-container">
+                            <canvas id="mastery-chart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="progress-card">
+                        <h3>Weekly Progress</h3>
+                        <div class="chart-container">
+                            <canvas id="progress-chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="progress-actions">
+                    <button id="export-progress" class="secondary-btn">Export Progress</button>
+                    <button id="import-progress" class="secondary-btn">Import Progress</button>
+                    <input type="file" id="import-file" accept=".json" style="display: none;">
+                    <button id="reset-progress" class="danger-btn">Reset Progress</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add Word Modal -->
+    <div id="add-word-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add New Word</h3>
+                <button id="close-modal" class="close-btn">×</button>
+            </div>
+            <form id="add-word-form">
+                <div class="form-group">
+                    <label for="english-input">English</label>
+                    <input type="text" id="english-input" required>
+                </div>
+                <div class="form-group">
+                    <label for="norwegian-input">Norwegian</label>
+                    <input type="text" id="norwegian-input" required>
+                </div>
+                <div class="form-group">
+                    <label for="association-input">Memory Association</label>
+                    <textarea id="association-input" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="category-input">Category</label>
+                    <select id="category-input" required>
+                        <option value="">Select category...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="difficulty-input">Difficulty (1-5)</label>
+                    <select id="difficulty-input" required>
+                        <option value="1">1 - Very Easy</option>
+                        <option value="2">2 - Easy</option>
+                        <option value="3">3 - Medium</option>
+                        <option value="4">4 - Hard</option>
+                        <option value="5">5 - Very Hard</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="button" id="cancel-add" class="secondary-btn">Cancel</button>
+                    <button type="submit" class="primary-btn">Add Word</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div id="loading" class="loading" style="display: none;">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="enhanced-script.js" type="module"></script>
+</body>
+</html>
